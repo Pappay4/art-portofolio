@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { easing, duration, stagger } from "@/lib/motionConfig";
+import { easing, duration } from "@/lib/motionConfig";
 
 interface GalleryLightboxProps {
   items: { src: string; alt: string }[];
@@ -101,9 +101,9 @@ export default function GalleryLightbox({
       const dy = touchStartY.current - e.changedTouches[0].clientY;
       const dx = touchStartX.current - e.changedTouches[0].clientX;
       if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 50) {
-        dy > 0 ? goNext() : goPrev();
+        if (dy > 0) goNext(); else goPrev();
       } else if (Math.abs(dx) > 50) {
-        dx > 0 ? goNext() : goPrev();
+        if (dx > 0) goNext(); else goPrev();
       }
     };
     const container = containerRef.current;

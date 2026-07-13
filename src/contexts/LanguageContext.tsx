@@ -14,13 +14,11 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>("id"); // Default to Indonesian
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     const storedLang = localStorage.getItem("app_lang") as Language;
     if (storedLang === "en" || storedLang === "id") {
-      setLanguageState(storedLang);
+      setLanguageState(storedLang); // eslint-disable-line react-hooks/set-state-in-effect
     }
   }, []);
 

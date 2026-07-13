@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { experiments } from "@/lib/data";
-import Badge from "@/components/ui/Badge";
 import FadeInOnScroll from "@/components/animations/FadeInOnScroll";
 import { useTranslation } from "@/hooks/useTranslation";
 
