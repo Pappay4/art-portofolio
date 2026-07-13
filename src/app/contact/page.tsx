@@ -330,7 +330,7 @@ export default function ContactPage() {
                     <div>
                       <p className="text-sm text-text-secondary">{t.contact.email}</p>
                       <p className="text-sm font-medium text-text-primary">
-                        hello@portfolio.dev
+                        Fristiana54@gmail.com
                       </p>
                     </div>
                   </div>
